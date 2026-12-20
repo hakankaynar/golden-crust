@@ -1,0 +1,17 @@
+# Allow only build inputs, relative to the repository root.
+**
+!golden-crust-api/pom.xml
+!golden-crust-api/src/main/**
+!golden-crust-ui/package*.json
+!golden-crust-ui/index.html
+!golden-crust-ui/tsconfig*.json
+!golden-crust-ui/vite.config.ts
+!golden-crust-ui/public/**
+!golden-crust-ui/src/**
+!golden-crust-e2e/package*.json
+!golden-crust-e2e/playwright.config.ts
+!golden-crust-e2e/tsconfig.json
+!golden-crust-e2e/fixtures/members.properties
+!golden-crust-e2e/tests/**
+**/users.properties
+**/.env*

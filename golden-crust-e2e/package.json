@@ -1,0 +1,20 @@
+{
+  "name": "golden-crust-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "install:browsers": "playwright install chromium firefox webkit",
+    "test": "playwright test",
+    "test:docker": "docker compose run --rm --build e2e",
+    "test:headed": "playwright test --headed",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report",
+    "report:docker": "playwright show-report docker-results/playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  }
+}

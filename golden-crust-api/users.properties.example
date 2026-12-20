@@ -1,0 +1,3 @@
+# Copy to users.properties and add one line per member.
+# Generate a BCrypt hash with mvn -q compile exec:java
+# username=$2a$12$...
