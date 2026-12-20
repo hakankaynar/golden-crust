@@ -1,0 +1,10 @@
+services:
+  e2e:
+    build:
+      context: ..
+      dockerfile: golden-crust-e2e/Dockerfile
+    init: true
+    shm_size: 1gb
+    network_mode: none
+    volumes:
+      - ./docker-results:/workspace/golden-crust-e2e/docker-results
