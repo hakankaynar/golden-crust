@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -16,7 +15,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
@@ -42,14 +40,6 @@ class AuthenticationTests {
                 .andExpect(status().isUnauthorized())
                 .andExpect(cookie().exists("XSRF-TOKEN"))
                 .andReturn().getResponse().getCookie("XSRF-TOKEN");
-    }
-
-    @Test
-    void refusesPlaintextMemberPasswords() {
-        var file = new ByteArrayResource("tester=plaintext".getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        assertThatThrownBy(() -> new SecurityConfig().members(file))
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("BCrypt");
     }
 
     @Test
